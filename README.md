@@ -4,15 +4,14 @@
 ![License](https://img.shields.io/github/license/weiyangzen/guizang-ppt-skill-mod?style=flat-square)
 ![Skill](https://img.shields.io/badge/Skill-Agent-111111?style=flat-square)
 ![HTML Deck](https://img.shields.io/badge/HTML-Deck-0A7CFF?style=flat-square)
-![Claude Code](https://img.shields.io/badge/Claude%20Code-Supported-6B5B95?style=flat-square)
 ![Codex](https://img.shields.io/badge/Codex-Supported-222222?style=flat-square)
 [![由真格 Token Grant 资助](https://img.shields.io/static/v1?label=%E7%94%B1%E7%9C%9F%E6%A0%BC%20Token%20Grant&message=%E8%B5%84%E5%8A%A9&color=FF4D00&style=flat-square)](https://zhenfund.feishu.cn/share/base/form/shrcn1lAANF659o7EpWnxlR1VOh?sessionid=)
 
 > 🌏 **English version: [README.en.md](./README.en.md)**
 
-> 本仓库是 `guizang-ppt-skill` 的个人改版/镜像，基于原作者 [歸藏](https://x.com/op7418) 的 MIT 开源版本整理，并加入 Codex 本地适配与标题换行检查等改动。原始项目信息与许可证归属保留在 [`LICENSE`](./LICENSE) 与 [`SKILL.md`](./SKILL.md) 中。
+> 本仓库是 `guizang-ppt-skill` 的个人改版/镜像，基于原作者 [歸藏](https://x.com/op7418) 的 MIT 开源版本整理（本仓库追加 No Claude 条款，见 MITNC-1.0），并加入 Codex 本地适配与标题换行检查等改动。原始项目信息与许可证归属保留在 [`LICENSE`](./LICENSE) 与 [`SKILL.md`](./SKILL.md) 中。
 
-一个适配 Claude Code / Codex 等 Agent 环境的网页 PPT 技能,用于生成**单文件 HTML 横向翻页 PPT**、PPT 配图和多平台封面。
+一个适配 Codex 等 Agent 环境的网页 PPT 技能（不支持 Claude Code）,用于生成**单文件 HTML 横向翻页 PPT**、PPT 配图和多平台封面。
 
 内置两套视觉系统:
 
@@ -38,13 +37,13 @@ npx skills add https://github.com/weiyangzen/guizang-ppt-skill-mod --skill guiza
 也可以直接把这段话发给有 shell 权限的 AI Agent:
 
 ```text
-帮我安装 guizang-ppt-skill。请把 https://github.com/weiyangzen/guizang-ppt-skill-mod 克隆到 ~/.claude/skills/guizang-ppt-skill,安装完成后检查 SKILL.md、assets/、references/ 是否存在。
+帮我安装 guizang-ppt-skill。请把 https://github.com/weiyangzen/guizang-ppt-skill-mod 克隆到 ~/.codex/skills/guizang-ppt-skill,安装完成后检查 SKILL.md、assets/、references/ 是否存在。
 ```
 
 已经安装过的话,用这段话更新:
 
 ```text
-帮我更新 guizang-ppt-skill。请进入 ~/.claude/skills/guizang-ppt-skill 执行 git pull,然后告诉我当前最新 commit。
+帮我更新 guizang-ppt-skill。请进入 ~/.codex/skills/guizang-ppt-skill 执行 git pull,然后告诉我当前最新 commit。
 ```
 
 安装后直接对 Agent 说:
@@ -102,7 +101,6 @@ npx skills add https://github.com/weiyangzen/guizang-ppt-skill-mod --skill guiza
 
 | 平台 | 状态 | 说明 |
 |------|------|------|
-| Claude Code | 支持 | 原生 Skill 工作流,适合生成和迭代 HTML deck |
 | Codex | 支持 | 适合生成 PPT、调用图片生成能力、做浏览器视觉检查 |
 | Cursor / 其他本地 Agent | 可用 | 需要能读写文件并执行 shell 命令 |
 | WorkBuddy | 适配中 | 单独整理上架版本,去掉平台不需要的渠道差异 |
@@ -118,24 +116,24 @@ npx skills add https://github.com/weiyangzen/guizang-ppt-skill-mod --skill guiza
 
 ### 方式二:把下面这段话直接发给 AI
 
-> 帮我安装 `guizang-ppt-skill` 这个 Claude Code skill。请按下面步骤做:
+> 帮我安装 `guizang-ppt-skill` 这个 Codex skill。请按下面步骤做:
 >
-> 1. 确保 `~/.claude/skills/` 目录存在(不存在就创建)
-> 2. 执行 `git clone https://github.com/weiyangzen/guizang-ppt-skill-mod.git ~/.claude/skills/guizang-ppt-skill`
-> 3. 验证:`ls ~/.claude/skills/guizang-ppt-skill/` 应该看到 `SKILL.md`、`assets/`、`references/` 三项
+> 1. 确保 `~/.codex/skills/` 目录存在(不存在就创建)
+> 2. 执行 `git clone https://github.com/weiyangzen/guizang-ppt-skill-mod.git ~/.codex/skills/guizang-ppt-skill`
+> 3. 验证:`ls ~/.codex/skills/guizang-ppt-skill/` 应该看到 `SKILL.md`、`assets/`、`references/` 三项
 > 4. 告诉我安装好了,之后我说"做一份杂志风 PPT"之类的话就会触发这个 skill
 
-把这段话复制粘贴给 Claude Code / Cursor / 任何有 shell 权限的 AI Agent,它会自动完成安装。
+把这段话复制粘贴给 Codex / Cursor / 任何有 shell 权限的 AI Agent,它会自动完成安装。
 
 ### 方式三:手动命令行
 
 ```bash
-git clone https://github.com/weiyangzen/guizang-ppt-skill-mod.git ~/.claude/skills/guizang-ppt-skill
+git clone https://github.com/weiyangzen/guizang-ppt-skill-mod.git ~/.codex/skills/guizang-ppt-skill
 ```
 
 ### 触发方式
 
-装好后,Claude Code 会在对话里自动发现并调用这个 skill。触发关键词:
+装好后,Codex / 兼容 Agent 会在对话里自动发现并调用这个 skill。触发关键词:
 
 - "帮我做一份杂志风 PPT"
 - "帮我做一份瑞士风 PPT"
@@ -337,4 +335,4 @@ Bug、排版问题、新布局需求——欢迎开 Issue 或 PR。改动请优�
 
 ## License
 
-MIT © 2026 [op7418](https://github.com/op7418)
+MIT + No Claude (`MITNC-1.0`, `LicenseRef-MITNC-1.0`) — upstream MIT copyright © 2026 [op7418](https://github.com/op7418). See [`LICENSE`](./LICENSE).

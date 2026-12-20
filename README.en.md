@@ -4,13 +4,12 @@
 ![License](https://img.shields.io/github/license/weiyangzen/guizang-ppt-skill-mod?style=flat-square)
 ![Skill](https://img.shields.io/badge/Skill-Agent-111111?style=flat-square)
 ![HTML Deck](https://img.shields.io/badge/HTML-Deck-0A7CFF?style=flat-square)
-![Claude Code](https://img.shields.io/badge/Claude%20Code-Supported-6B5B95?style=flat-square)
 ![Codex](https://img.shields.io/badge/Codex-Supported-222222?style=flat-square)
 [![Supported by ZhenFund Token Grant](https://img.shields.io/static/v1?label=ZhenFund%20Token%20Grant&message=Supported&color=FF4D00&style=flat-square)](https://zhenfund.feishu.cn/share/base/form/shrcn1lAANF659o7EpWnxlR1VOh?sessionid=)
 
-> This repository is a personal mod/mirror of `guizang-ppt-skill`, based on the original MIT-licensed work by [Guizang](https://x.com/op7418), with local Codex adaptations and title line-break linting added. Original project attribution and license notices are preserved in [`LICENSE`](./LICENSE) and [`SKILL.md`](./SKILL.md).
+> This repository is a personal mod/mirror of `guizang-ppt-skill`, based on the original MIT-licensed work by [Guizang](https://x.com/op7418) (with No Claude exclusion added under MITNC-1.0), with local Codex adaptations and title line-break linting added. Original project attribution and license notices are preserved in [`LICENSE`](./LICENSE) and [`SKILL.md`](./SKILL.md).
 
-An agent skill for Claude Code, Codex, and similar coding-agent environments. It generates **single-file HTML horizontal-swipe decks**, deck visuals, and social cover pages.
+An agent skill for Codex and similar coding-agent environments (Claude Code is not supported). It generates **single-file HTML horizontal-swipe decks**, deck visuals, and social cover pages.
 
 It ships with two visual systems:
 
@@ -36,13 +35,13 @@ npx skills add https://github.com/weiyangzen/guizang-ppt-skill-mod --skill guiza
 Or paste this to an AI agent with shell access:
 
 ```text
-Install guizang-ppt-skill for me. Clone https://github.com/weiyangzen/guizang-ppt-skill-mod into ~/.claude/skills/guizang-ppt-skill, then verify that SKILL.md, assets/, and references/ exist.
+Install guizang-ppt-skill for me. Clone https://github.com/weiyangzen/guizang-ppt-skill-mod into ~/.codex/skills/guizang-ppt-skill, then verify that SKILL.md, assets/, and references/ exist.
 ```
 
 If you already installed it, update with:
 
 ```text
-Update guizang-ppt-skill for me. Go to ~/.claude/skills/guizang-ppt-skill, run git pull, then tell me the latest commit.
+Update guizang-ppt-skill for me. Go to ~/.codex/skills/guizang-ppt-skill, run git pull, then tell me the latest commit.
 ```
 
 Then ask your agent:
@@ -100,7 +99,6 @@ Redesign this product screenshot as a 16:10 slide visual.
 
 | Platform | Status | Notes |
 |----------|--------|-------|
-| Claude Code | Supported | Native Skill workflow for creating and iterating HTML decks |
 | Codex | Supported | Good for deck generation, image generation, and browser-based visual QA |
 | Cursor / other local agents | Works | Requires filesystem access and shell execution |
 | WorkBuddy | In adaptation | Marketplace-ready version is being prepared separately |
@@ -116,24 +114,24 @@ npx skills add https://github.com/weiyangzen/guizang-ppt-skill-mod --skill guiza
 
 ### Option 2: Paste this to an AI
 
-> Install the `guizang-ppt-skill` Claude Code skill for me. Steps:
+> Install the `guizang-ppt-skill` Codex skill for me. Steps:
 >
-> 1. Make sure `~/.claude/skills/` exists (create if not)
-> 2. Run `git clone https://github.com/weiyangzen/guizang-ppt-skill-mod.git ~/.claude/skills/guizang-ppt-skill`
-> 3. Verify: `ls ~/.claude/skills/guizang-ppt-skill/` should show `SKILL.md`, `assets/`, `references/`
+> 1. Make sure `~/.codex/skills/` exists (create if not)
+> 2. Run `git clone https://github.com/weiyangzen/guizang-ppt-skill-mod.git ~/.codex/skills/guizang-ppt-skill`
+> 3. Verify: `ls ~/.codex/skills/guizang-ppt-skill/` should show `SKILL.md`, `assets/`, `references/`
 > 4. Tell me when done. Later, saying things like "make me a magazine-style deck" will trigger this skill.
 
-Paste the block above into Claude Code / Cursor / any AI agent with shell access and it handles the install.
+Paste the block above into Codex / Cursor / any AI agent with shell access and it handles the install.
 
 ### Option 3: Manual CLI
 
 ```bash
-git clone https://github.com/weiyangzen/guizang-ppt-skill-mod.git ~/.claude/skills/guizang-ppt-skill
+git clone https://github.com/weiyangzen/guizang-ppt-skill-mod.git ~/.codex/skills/guizang-ppt-skill
 ```
 
 ### How to trigger it
 
-Once installed, Claude Code auto-detects the skill. Trigger phrases:
+Once installed, Codex / compatible agents auto-detect the skill. Trigger phrases:
 
 - "Make me a magazine-style deck"
 - "Make me a Swiss-style deck"
@@ -336,4 +334,4 @@ Bugs, layout issues, new layout requests — Issues and PRs welcome. Prioritize:
 
 ## License
 
-MIT © 2026 [op7418](https://github.com/op7418)
+MIT + No Claude (`MITNC-1.0`, `LicenseRef-MITNC-1.0`) — upstream MIT copyright © 2026 [op7418](https://github.com/op7418). See [`LICENSE`](./LICENSE).

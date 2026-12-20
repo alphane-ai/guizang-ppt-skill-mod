@@ -1,6 +1,6 @@
 # Codex adaptation notes
 
-This installed copy is used from Codex. The original skill mentions Claude Code-specific Ask Question behavior; Codex usage should rely on ordinary conversation or local assumptions when the task is sufficiently specified.
+This installed copy is used from Codex. This skill targets Codex and compatible coding agents (Claude Code is not supported). Use ordinary conversation or explicit local assumptions when the task is sufficiently specified.
 
 Migration performed locally:
 - Restored sparse checkout paths for `assets/`, `references/`, and `scripts/`.
